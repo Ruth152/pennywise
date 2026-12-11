@@ -1,10 +1,65 @@
 import { useContext, createContext, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useBudgets } from './budgetContext'
 
 
 const TransactionContext = createContext(null)
 
 export function TransactionProvider({children}) {
+  const { categories: budgetCategories } = useBudgets()
+
+function checkBudget(newTransaction, excludeId = null) {
+  // Income does not have a spending limit
+  if (newTransaction.type !== 'expense') {
+    return true
+  }
+
+  const budgetLimits = JSON.parse(
+    localStorage.getItem('budgetLimits') || '{}'
+  )
+
+  const category = budgetCategories.find(
+    item => item.name === newTransaction.category
+  )
+
+  if (!category) {
+    alert('Category not found')
+    return false
+  }
+
+  const limit = Number(
+    budgetLimits[category.id] ?? 0
+  )
+
+  const spent = transactions.reduce((total, item) => {
+    if (
+      item.id !== excludeId &&
+      item.type === 'expense' &&
+      item.category === newTransaction.category &&
+      item.date?.slice(0, 7) === newTransaction.date?.slice(0, 7)
+    ) {
+      return total + Number(item.amount || 0)
+    }
+
+    return total
+  }, 0)
+
+  const newAmount = Number(newTransaction.amount)
+
+  const remaining = limit - spent
+
+  // Reject transaction if it exceeds the limit
+  if (spent + newAmount > limit) {
+    alert(
+      `Budget exceeded! You only have ₦${Math.max(0, remaining).toLocaleString('en-NG')} remaining in ${category.name}.`
+    )
+
+    return false
+  }
+
+  return true
+}
+
   const navigate = useNavigate();
 
   const [transactions, setTransactions] = useState(() => {
@@ -38,25 +93,38 @@ export function TransactionProvider({children}) {
       
  //Handle form submission
   function handleSubmit(e) {
-    e.preventDefault();
-      
-    const transaction = {
-      id: crypto.randomUUID(),
-      type: transactionType,
-      amount: Number(amount),
-      desc,
-      category,
-      date
-    };
+  e.preventDefault()
 
-    const updatedTransactions = [...transactions, transaction];
-    localStorage.setItem('transactions', JSON.stringify(updatedTransactions));
-    setTransactions(updatedTransactions);
-        
-  resetForm();  
-  closeTransaction();
-  navigate("/");
- }
+  const transaction = {
+    id: crypto.randomUUID(),
+    type: transactionType,
+    amount: Number(amount),
+    desc,
+    category,
+    date
+  }
+
+  // Check budget before saving
+  if (!checkBudget(transaction)) {
+    return
+  }
+
+  const updatedTransactions = [
+    ...transactions,
+    transaction
+  ]
+
+  localStorage.setItem(
+    'transactions',
+    JSON.stringify(updatedTransactions)
+  )
+
+  setTransactions(updatedTransactions)
+
+  resetForm()
+  closeTransaction()
+  navigate("/")
+}
   //Add Transaction
   const[addTransaction, setAddTransaction] = useState(false)
   const [transactionType, setTransactionType] = useState(null)
@@ -87,20 +155,26 @@ export function TransactionProvider({children}) {
 }
 
   function updateTransaction(updatedTransaction) {
-  setTransactions((currentTransactions) => {
-    const updatedTransactions = currentTransactions.map((item) =>
+  if (!checkBudget(updatedTransaction, updatedTransaction.id)) {
+    return false
+  }
+
+  setTransactions(currentTransactions => {
+    const updatedTransactions = currentTransactions.map(item =>
       item.id === updatedTransaction.id
         ? updatedTransaction
         : item
-    );
+    )
 
     localStorage.setItem(
       'transactions',
       JSON.stringify(updatedTransactions)
-    );
+    )
 
-    return updatedTransactions;
-  });
+    return updatedTransactions
+  })
+
+  return true
 }
  
 
@@ -174,7 +248,8 @@ export function TransactionProvider({children}) {
                   Date
                 <div className='flex justify-between items-center rounded-lg border border-gray-300 bg-white p-2.5 font-normal'>
                   <input type= 'date' value={date} onChange={(e)=>setDate(e.target.value)}
-                   className='outline-none'/>
+                   className='outline-none' required/>
+                   
                 </div>
                 </label>
               </div>
@@ -190,9 +265,20 @@ export function TransactionProvider({children}) {
     </div>
   </div>
 )}
-    <TransactionContext.Provider value={{transactions, setAddTransaction, setTransactionType, removeTransaction, updateTransaction, transCount, transactionType, categories}}>
-       {children}
-    </TransactionContext.Provider>
+   <TransactionContext.Provider
+  value={{
+    transactions,
+    setAddTransaction,
+    setTransactionType,
+    removeTransaction,
+    updateTransaction,
+    transCount,
+    transactionType,
+    categories
+  }}
+  >
+  {children}
+  </TransactionContext.Provider>
    </div>
   )
 }

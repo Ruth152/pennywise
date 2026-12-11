@@ -6,17 +6,20 @@ import {BrowserRouter} from 'react-router-dom'
 import { TransactionProvider } from './context/transactionContext.jsx'
 import { PrefProvider } from './context/prefContext.jsx'
 import { BudgetProvider } from './context/budgetContext.jsx'
+import { InfoProvider } from './context/infoContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-    <TransactionProvider>
-      <PrefProvider>
-       <BudgetProvider>
-        <App />
-       </BudgetProvider>
-      </PrefProvider>
-    </TransactionProvider>
+      <BudgetProvider>
+        <TransactionProvider>
+          <InfoProvider>
+            <PrefProvider>
+              <App />
+            </PrefProvider>
+          </InfoProvider>
+        </TransactionProvider>
+     </BudgetProvider>  
     </BrowserRouter>
   </StrictMode>,
 )

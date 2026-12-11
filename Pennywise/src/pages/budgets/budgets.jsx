@@ -30,26 +30,26 @@ function Budgets() {
     .reduce((total, amount) => total + amount, 0)
 
   return (
-    <div className='w-full h-full bg-gray-100 px-7 py-9'>
+    <div className='w-full min-w-0 bg-gray-100 px-4 py-6 sm:px-6 sm:py-8 lg:px-7'>
       <div className='leading-10'>
         <h5 className='text-green-950 text-sm font-medium'>PLAN BEFORE THE MONTH GETS BUSY</h5>
-        <h5 className='text-4xl font-medium text-green-950'>Monthly budgets</h5>
+        <h5 className='text-3xl font-medium text-green-950 sm:text-4xl'>Monthly budgets</h5>
         <p className='text-gray-700'>Set spending limits that make sense for student life</p>
       </div>
 
-      <div className='flex gap-5 my-6'>
-        <div className='bg-white w-150 p-4 rounded-2xl'>
+      <div className='my-6 grid grid-cols-1 gap-4 sm:grid-cols-2'>
+        <div className='min-w-0 rounded-2xl bg-white p-4'>
           <p className='text-gray-600'>Total category limits</p>
           <p className='text-green-950 text-3xl font-bold'>₦{totalLimits}</p>
         </div>
-        <div className='bg-white w-150 p-4 rounded-2xl'>
+        <div className='min-w-0 rounded-2xl bg-white p-4'>
           <p className='text-gray-600'>Spent this month</p>
           <p className='text-green-950 text-3xl font-bold'>₦{totalSpent}</p>
         </div>
       </div>
 
     <div className='bg-white rounded-2xl p-4'>
-      <div className='pb-4 flex justify-between items-center border-b border-gray-200'>
+      <div className='flex flex-col items-start justify-between gap-3 border-b border-gray-200 pb-4 sm:flex-row sm:items-center'>
         <div>
          <h5 className='text-xl font-medium text-green-950'>Limits by category</h5>
          <p className='text-gray-600'>Set a monthly maximum for each type of spending.</p>
@@ -84,7 +84,7 @@ function Budgets() {
             >
 
               {/* Category name and amount spent */}
-              <div className="flex items-center justify-between mb-3">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
 
                 <div className="flex items-center gap-2">
 
@@ -119,7 +119,7 @@ function Budgets() {
               </div>
 
               {/* Remaining amount and limit input */}
-              <div className="flex items-center justify-between mt-3">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
 
                 <span className="text-xs text-gray-500">
 
@@ -188,3 +188,4 @@ function Budgets() {
 }
 
 export default Budgets
+

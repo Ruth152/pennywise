@@ -1,11 +1,13 @@
-
-import { createContext, useContext, useState } from 'react'
+  import { createContext, useContext, useState } from 'react'
+import { useInfo } from './infoContext'
 
 const PrefContext = createContext()
 
 export function PrefProvider({ children }) {
+  const { setName: updateUserName } = useInfo()
   const [name, setName] = useState("")
   const [amount, setAmount] = useState("")
+
   const [data, setData] = useState(() => {
     return JSON.parse(localStorage.getItem("data")) || []
   })
@@ -24,8 +26,31 @@ export function PrefProvider({ children }) {
 
     localStorage.setItem("data", JSON.stringify(newData))
 
+    
+    updateUserName(name)
+
+    
+    const savedUser = JSON.parse(
+      localStorage.getItem('userInfo') || 'null'
+    )
+
+    if (savedUser) {
+      savedUser.name = name
+
+      localStorage.setItem(
+        'userInfo',
+        JSON.stringify(savedUser)
+      )
+    }
+
     setName("")
     setAmount("")
+  }
+
+  function resetData() {
+    localStorage.clear(
+      window.location.reload()
+    )
   }
 
   return (
@@ -36,7 +61,8 @@ export function PrefProvider({ children }) {
         amount,
         setAmount,
         data,
-        submitForm
+        submitForm, 
+        resetData
       }}
     >
       {children}
@@ -45,5 +71,5 @@ export function PrefProvider({ children }) {
 }
 
 export function usePreferences() {
-  return useContext(PrefContext)
-}
+  return useContext(PrefContext);
+  }

@@ -4,14 +4,14 @@ import React, { createContext, useContext, useState } from 'react'
 const BudgetContext = createContext()
 
 const categories = [
-    {id:1, name:'Food', limit:''},
-    {id:2, name:'Transport', limit:''},
-    {id:3, name:'Airtime & Data', limit:''},
-    {id:4, name:'Printing', limit:''},
-    {id:5, name:'Hostel', limit:''},
-    {id:6, name:'School Supplies', limit:''},
-    {id:7, name:'Personal Care', limit:''},
-    {id:8, name:'Other', limit:''}
+    {id:1, name:'Food', limit:'', color: '#ED9C41'},
+    {id:2, name:'Transport', limit:'', color: '#168A65'},
+    {id:3, name:'Airtime & Data', limit:'', color: '#39A9BD'},
+    {id:4, name:'Printing', limit:'', color: '#8B6BCB'},
+    {id:5, name:'Hostel', limit:'', color: '#D45B91'},
+    {id:6, name:'School Supplies', limit:'', color: '#8BA33D'},
+    {id:7, name:'Personal Care', limit:'', color: '#E4775D'},
+    {id:8, name:'Other', limit:'', color: '#87938F'}
 ]
 
 export function BudgetProvider({children }) {
