@@ -9,7 +9,7 @@ export function TransactionProvider({children}) {
   const { categories: budgetCategories } = useBudgets()
 
 function checkBudget(newTransaction, excludeId = null) {
-  // Income does not have a spending limit
+ 
   if (newTransaction.type !== 'expense') {
     return true
   }
@@ -48,7 +48,7 @@ function checkBudget(newTransaction, excludeId = null) {
 
   const remaining = limit - spent
 
-  // Reject transaction if it exceeds the limit
+  
   if (spent + newAmount > limit) {
     alert(
       `Budget exceeded! You only have ₦${Math.max(0, remaining).toLocaleString('en-NG')} remaining in ${category.name}.`
@@ -91,7 +91,7 @@ function checkBudget(newTransaction, excludeId = null) {
   setDate("");
 }
       
- //Handle form submission
+ 
   function handleSubmit(e) {
   e.preventDefault()
 
@@ -104,7 +104,7 @@ function checkBudget(newTransaction, excludeId = null) {
     date
   }
 
-  // Check budget before saving
+  
   if (!checkBudget(transaction)) {
     return
   }

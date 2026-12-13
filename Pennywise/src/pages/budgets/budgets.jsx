@@ -83,7 +83,7 @@ function Budgets() {
               className="border-b border-gray-100 pb-6 last:border-0"
             >
 
-              {/* Category name and amount spent */}
+              
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
 
                 <div className="flex items-center gap-2">
@@ -105,7 +105,7 @@ function Budgets() {
 
               </div>
 
-              {/* Progress bar */}
+              
               <div className="w-full h-2 bg-[#EDF1EE] rounded-full overflow-hidden">
 
                 <div
@@ -118,7 +118,7 @@ function Budgets() {
 
               </div>
 
-              {/* Remaining amount and limit input */}
+              
               <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
 
                 <span className="text-xs text-gray-500">
@@ -173,7 +173,7 @@ function Budgets() {
 
       </div>
 
-      {/* Save confirmation */}
+      
       {savedMessage && (
         <p className="text-green-700 text-sm text-right mt-3">
           Budget limits saved successfully!

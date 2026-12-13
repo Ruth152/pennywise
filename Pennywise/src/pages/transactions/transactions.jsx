@@ -146,11 +146,11 @@ function cancelEdit() {
         </div>
 
         
-        <div className="my-5 flex w-full min-w-0 flex-col items-stretch gap-4 rounded-xl bg-white px-4 py-4 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="my-5 flex w-full min-w-0 flex-col items-stretch gap-4 rounded-xl bg-white px-4 py-4 sm:flex-row sm:flex-wrap sm:items-center lg:flex lg:flex-row lg:justify-between">
 
           
           <input
-            className="flex-1 min-w-[200px] text-sm rounded-lg px-3 py-3 bg-gray-100 outline-none focus:ring-2 focus:ring-green-800"
+            className="flex-1 min-w-50 text-sm rounded-lg px-3 py-3 bg-gray-100 outline-none focus:ring-2 focus:ring-green-800"
             type="text"
             placeholder="Search description or category"
             value={search}
@@ -212,7 +212,7 @@ function cancelEdit() {
 
             <div className="w-full overflow-x-auto">
 
-              <table className="w-full min-w-[680px] border-collapse text-left">
+              <table className="w-full min-w-170 border-collapse text-left">
 
                 
                 <thead >
@@ -433,7 +433,7 @@ function cancelEdit() {
         </div>
       </div>
 
-      {/* Buttons */}
+      
       <div className="mt-7 flex justify-end gap-3">
 
         <button

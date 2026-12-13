@@ -77,6 +77,9 @@ function SignUp() {
               className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100 transition"
               type="password"
               placeholder="Create a password"
+              minLength={8}
+              pattern="(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}"
+              title="Use at least 8 characters, including a number and a special character."
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -110,3 +113,4 @@ function SignUp() {
 }
 
 export default SignUp
+

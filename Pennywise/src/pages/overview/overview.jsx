@@ -73,10 +73,10 @@ const monthlyTransactions = transactions.filter(item => {
   return (
     <div className='w-full'>  
       <div className='w-full min-w-0 bg-gray-100 px-4 py-6 sm:px-6 sm:py-8 lg:px-7'>
-        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-5 lg:flex lg:flex-row lg:items-center lg:justify-between">
           <div className='leading-10'>
             <h5 className='text-sm text-green-950 font-medium'>YOUR MONEY AT A GLANCE</h5>
-            <h1 className='flex flex-wrap items-center gap-2 text-2xl font-bold text-green-950 sm:text-3xl lg:text-4xl'>{greeting}, {name} <span className='text-amber-700'>✦</span></h1>
+            <h1 className='flex flex-wrap items-center gap-2 text-2xl font-bold text-green-950 sm:text-3xl md:text-4xl lg:text-4xl'>{greeting}, {name} <span className='text-amber-700'>✦</span></h1>
             <p className='text-gray-600'>See what came in, what went out, what's left.</p>
           </div>
           <div className="flex flex-col gap-2">
@@ -85,7 +85,7 @@ const monthlyTransactions = transactions.filter(item => {
             </label>
 
             <input
-              className="h-10 w-full rounded-lg border border-gray-200 bg-white px-3 outline-green-900 sm:w-64"
+              className="h-10 w-full  rounded-lg border border-gray-200 bg-white px-3 outline-green-900"
               type="month"
               value={selectedMonth}
               onChange={(e)=>setSelectedMonth(e.target.value)}
@@ -242,5 +242,6 @@ const monthlyTransactions = transactions.filter(item => {
 }
 
 export default Overview
+
 
 

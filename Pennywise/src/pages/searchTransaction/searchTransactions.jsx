@@ -13,17 +13,14 @@ function SearchTransactions({ item, onEdit }) {
   return (
     <tr className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
 
-      {/* Description */}
       <td className="px-5 py-5 text-sm font-medium text-green-950">
         {item.desc}
       </td>
 
-      {/* Category */}
       <td className="px-5 py-5 text-sm text-gray-600">
         {item.category}
       </td>
 
-      {/* Type */}
       <td className="px-5 py-5">
         <span className={`text-sm font-medium ${
           item.type === 'expense'
@@ -34,13 +31,11 @@ function SearchTransactions({ item, onEdit }) {
         </span>
       </td>
 
-      {/* Amount */}
       <td className="px-5 py-5 text-sm font-semibold text-green-950">
         {item.type === 'expense' ? '−' : '+'}
         {' '}₦{Number(item.amount).toLocaleString('en-NG')}
       </td>
 
-      {/* Actions */}
       <td className="px-5 py-5">
         <div className="flex items-center gap-4">
 

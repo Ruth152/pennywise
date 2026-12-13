@@ -55,7 +55,7 @@ export function BudgetProvider({children }) {
         setSavedMessage(true)
       }
     
-      // Format Nigerian currency
+      
       const formatMoney = (amount) =>
         `₦${Number(amount).toLocaleString('en-NG')}`
 

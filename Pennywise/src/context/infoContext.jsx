@@ -17,9 +17,13 @@ export function InfoProvider({ children }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
-  // Save signup information
   function saveInfo(e) {
     e.preventDefault()
+
+    if (password.length < 8 || !/\d/.test(password) || !/[^A-Za-z0-9]/.test(password)) {
+      alert("Use at least 8 characters, including a number and a special character.")
+      return
+    }
 
     const userInfo = {
       name,
@@ -35,7 +39,7 @@ export function InfoProvider({ children }) {
     navigate('/login')
   }
 
-  // Login user
+  
   function loginUser(e, loginEmail, loginPassword) {
     e.preventDefault()
 
@@ -79,3 +83,4 @@ export function InfoProvider({ children }) {
 export function useInfo() {
   return useContext(InfoContext)
 }
+
