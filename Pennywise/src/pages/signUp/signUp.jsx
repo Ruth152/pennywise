@@ -84,6 +84,7 @@ function SignUp() {
               onChange={(e) => setPassword(e.target.value)}
               required
             />
+            <p className='text-sm font-gray-200'>Password must contain a minimum of eight characters</p>
           </div>
 
           
