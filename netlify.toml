@@ -1,0 +1,19 @@
+[build]
+  # The Vite + React app lives in the Pennywise/ subfolder, not the repo root.
+  base = "Pennywise"
+  # Install from the lockfile first so the build works even when dependencies
+  # haven't been installed beforehand (otherwise "vite: not found").
+  command = "npm ci && npm run build"
+  # Relative to the base directory: Vite writes the site to Pennywise/dist.
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 requires Node ^20.19 or >=22.12.
+  NODE_VERSION = "22"
+
+# The app uses client-side routing (BrowserRouter), so serve index.html for
+# routes like /login or /overview instead of returning a 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
